@@ -1,4 +1,0 @@
-{% macro token() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}车源大厅{% endblock %} · 二手车交易系统</title><link rel="stylesheet" href="{{ url_for('static',filename='site.css') }}"></head><body>
-<header><div class="nav"><a class="brand" href="/">二手车交易系统</a><nav><a href="/">车源大厅</a>{% if g.user and g.user.role_code=='MEMBER' %}<a href="/mine">我的交易</a><a href="/publish">发布车源</a>{% elif g.user %}<a href="/statistics">经营统计</a>{% endif %}</nav><div class="identity">{% if g.user %}{{ g.user.nickname }} <form method="post" action="/logout">{{ token() }}<button class="link">退出</button></form>{% else %}<a href="/login">账号登录</a>{% endif %}</div></div></header>
-<main>{% for msg in get_flashed_messages() %}<p class="notice">{{ msg }}</p>{% endfor %}{% block body %}{% endblock %}</main></body></html>
